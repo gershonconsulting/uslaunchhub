@@ -1,0 +1,42 @@
+# USLaunchHub
+
+> USLaunchHub, a service of Gershon Consulting LLC (New York, since 2013), helps international companies with more than $1M in sales and fewer than 20 people win their first US customers through LinkedIn content, networking and meetings with US buyers.
+
+Free first step: a 30-minute call at https://www.gershonconsulting.com/calendar
+MCP server (no sign-in, read only): https://pkzeeqehwmtnqxdpdesl.supabase.co/functions/v1/uslaunchhub-mcp
+
+## Country guides
+- [United Kingdom](https://uslaunchhub.com/coming-from-uk.html)
+- [Germany](https://uslaunchhub.com/coming-from-germany.html)
+- [Netherlands](https://uslaunchhub.com/coming-from-netherlands.html)
+- [Canada](https://uslaunchhub.com/coming-from-canada.html)
+- [Italy](https://uslaunchhub.com/coming-from-italy.html)
+- [Spain](https://uslaunchhub.com/coming-from-spain.html)
+- [Switzerland](https://uslaunchhub.com/coming-from-switzerland.html)
+- [South Korea](https://uslaunchhub.com/coming-from-south-korea.html)
+- [Israel](https://uslaunchhub.com/coming-from-israel.html)
+- [Slovakia](https://uslaunchhub.com/coming-from-slovakia.html)
+- [France](https://uslaunchhub.com/coming-from-france.html)
+- [Poland](https://uslaunchhub.com/coming-from-poland.html)
+- [Ukraine](https://uslaunchhub.com/coming-from-ukraine.html)
+
+## Articles
+- [Your first 90 days of selling in the US](https://uslaunchhub.com/articles/en/your-first-90-days-selling-in-the-us.html): A week-by-week plan for a small international team: one buyer, fifty companies, and a decision at the end.
+- [Which US visa fits a founder who sells?](https://uslaunchhub.com/articles/en/us-visas-for-founders-who-sell.html): Business visits, E-1, E-2, L-1 and TN in plain English, with the question to ask your attorney for each.
+- [Can you sell in the US before you open a US company?](https://uslaunchhub.com/articles/en/sell-in-the-us-before-you-open-a-company.html): When a home-country contract is enough, when it is not, and three signs that it is time to incorporate.
+- [Your first US sales hire or an outsourced partner? A decision guide for lean tech teams](https://uslaunchhub.com/articles/en/first-us-sales-hire-or-outsourced-business-development.html): A practical framework for international tech founders: choose a US sales hire, an outsourced business-development partner or a hybrid approach.
+
+## Guides
+- [Set up a US company](https://uslaunchhub.com/business.html): LLC or corporation, tax number, bank account and the yearly filings a foreign owner must not miss.
+- [Choose your US city by your buyers](https://uslaunchhub.com/cities.html): A practical way to pick a first US city, and what each major market is known for.
+- [How American buyers decide](https://uslaunchhub.com/culture.html): Meetings, email, price and follow-up: what surprises international founders when they start selling in the US.
+- [Rent a home when you arrive](https://uslaunchhub.com/housing.html): What landlords ask for, and how to rent without a US credit history.
+- [Find a school for your children](https://uslaunchhub.com/schools.html): How public school zones work, what documents you need, and when to contact schools.
+- [Understand US health insurance](https://uslaunchhub.com/health.html): How cover works for a newly arrived family or a small company, and the words you will meet.
+- [Build a US credit history](https://uslaunchhub.com/credit.html): Your credit record does not follow you. How to start a new one and what to avoid.
+- [Ship your things to the US](https://uslaunchhub.com/moving.html): Customs, timing and what to leave behind when you move your household.
+
+## Tools
+- [Readiness check](https://uslaunchhub.com/assessment-tool.html)
+- [MCP server](https://uslaunchhub.com/mcp.html)
+- [Partners](https://uslaunchhub.com/partners.html)
