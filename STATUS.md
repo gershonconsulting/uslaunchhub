@@ -9,11 +9,11 @@ Last updated: 2026-12-30
 
 ## Done
 - ✅ 2026-12-30 Rebuilt for people: 9 routes, option finder, 30 places with official data, 20 state and city offices, 14 countries, 12 everyday guides, 3 articles, pages in DE/ES/FR/IT
-- ✅ New logo (mailbox with its flag up), icons, share image, social posters
+- ✅ 2026-12-30 Design chosen by Olivier (option 1, "Real America"): real photos, house-with-star logo, Archivo type, new icons, share image, posters. Photos: Carol M. Highsmith, Library of Congress; add more in `assets/photos` + `build/photos.py`
 - ✅ MCP server 2.0 with 8 tools
 
 ## Open
-- ❌ Olivier's OK on this version, then DNS at Tierra.net: A records 185.199.108.153, .109.153, .110.153, .111.153, www CNAME gershonconsulting.github.io, then "Enforce HTTPS" in GitHub Pages
+- ❌ Olivier approved going live on 2026-12-30. DNS at Tierra.net: A records 185.199.108.153, .109.153, .110.153, .111.153, www CNAME gershonconsulting.github.io, then "Enforce HTTPS" in GitHub Pages
 - ❌ hello@uslaunchhub.com cannot receive mail (no mail record). The site uses olivier@gershonconsulting.com
 - ❌ Search Console and Bing after DNS
 - ❌ Social posts wait for Olivier's OK

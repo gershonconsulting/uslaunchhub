@@ -1,15 +1,17 @@
 """Builds uslaunchhub.com, a guide for people who want to move to the US. Run from the repo root: python3 build/build.py"""
 import json,re,glob,os,html,datetime,sys
 sys.path.insert(0,'build')
-from visas import V,SRC,RULES; from places import P; from help import STATES,CITIES,MONEY; from people import C,LOCAL; from life import G,A; from street import street
+from visas import V,SRC,RULES; from places import P; from help import STATES,CITIES,MONEY; from people import C,LOCAL; from life import G,A; from photos import PH,WIDE
 B='https://uslaunchhub.com'; TODAY=os.environ.get('BUILD_DATE') or datetime.date.today().isoformat(); CHECKED='30 December 2026'
 MCP='https://pkzeeqehwmtnqxdpdesl.supabase.co/functions/v1/uslaunchhub-mcp'
 M=json.load(open('data/metros.json')); O=json.load(open('data/origins.json')); US=M['us']; PN={p[0]:p for p in P}; VN={v['id']:v['name'] for v in V}
 MAIL='olivier@gershonconsulting.com'; e=html.escape
+CREDIT='Photo: Carol M. Highsmith, Library of Congress'
 an=lambda w:('an ' if w[0] in 'AEIO' else 'a ')+w
 ORG={"@type":"Organization","@id":B+"/#org","name":"USLaunchHub","url":B+"/","logo":B+"/assets/avatar.png","description":"A free guide for people who want to move to the United States.","parentOrganization":{"@type":"Organization","name":"Gershon Consulting LLC"}}
 def url(p): return B+'/'+re.sub(r'(^|/)index\.html$',lambda m:m[1],p)
-def head(path,title,desc,r,lang='en',ld=None,alts='',noindex=False,kind='website'):
+def head(path,title,desc,r,lang='en',ld=None,alts='',noindex=False,kind='website',cls=''):
+    cls=f' class="{cls}"' if cls else ''
     g=json.dumps({"@context":"https://schema.org","@graph":[ORG]+(ld or [])},ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -20,9 +22,9 @@ def head(path,title,desc,r,lang='en',ld=None,alts='',noindex=False,kind='website
 <meta name="description" content="{e(desc)}">
 {'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url(path)}">'}
 {alts}<meta property="og:type" content="{kind}"><meta property="og:site_name" content="USLaunchHub"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url(path)}"><meta property="og:image" content="{B}/assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#cfe8ff">
+<meta name="theme-color" content="#23527f">
 <link rel="icon" href="{r}assets/mark.svg" type="image/svg+xml"><link rel="icon" href="{r}favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png">
-<link rel="preload" href="{r}assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{r}assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/site.css">
 <script type="application/ld+json">{g}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0YLLKNEP3Y"></script>
@@ -30,29 +32,31 @@ def head(path,title,desc,r,lang='en',ld=None,alts='',noindex=False,kind='website
 <!-- Ads pixel and consent banner: gershonAI repo, assets/ads.js -->
 <script src="https://gershon.ai/assets/ads.js" async></script>
 </head>
-<body>
+<body{cls}>
 <a class="skip" href="#main">Skip to content</a>
 '''
 NAV=[('visas.html','Your options'),('places.html','Places to live'),('local-help.html','Local help'),('life.html','Everyday life'),('countries.html','Your country')]
 def top(r):
     l=''.join(f'<a href="{r}{h}">{n}</a>' for h,n in NAV)
-    return f'<header class="top"><div class="wrap bar"><a href="{r}index.html" aria-label="USLaunchHub home"><img src="{r}assets/logo.svg" alt="USLaunchHub" width="202" height="48"></a><nav aria-label="Main">{l}</nav><details><summary>Menu</summary><div>{l}</div></details></div></header>\n'
+    return f'<header class="top"><div class="wrap bar"><a href="{r}index.html" aria-label="USLaunchHub home"><img src="{r}assets/logo-white.svg" alt="USLaunchHub" width="250" height="39"></a><nav aria-label="Main">{l}</nav><details><summary>Menu</summary><div>{l}</div></details></div></header>\n'
 def foot(r):
     li=lambda L:''.join(f'<li><a href="{r}{h}">{n}</a></li>' for h,n in L)
     return f'''<footer class="foot"><div class="wrap"><div class="g">
-<div><img src="{r}assets/logo-white.svg" alt="USLaunchHub" width="194" height="46"><p>A free guide for people who want to move to the United States.</p><p>A question or a correction? Write to <a href="mailto:{MAIL}?subject=USLaunchHub%20question">{MAIL}</a>.</p></div>
+<div><img src="{r}assets/logo-white.svg" alt="USLaunchHub" width="231" height="36"><p>A free guide for people who want to move to the United States.</p><p>A question or a correction? Write to <a href="mailto:{MAIL}?subject=USLaunchHub%20question">{MAIL}</a>.</p></div>
 <div><h3>Your options</h3><ul>{li([('assessment-tool.html','Find your options')]+[(f'visa-{v["id"]}.html',v['name']) for v in V]+[('rules-now.html','What changed lately')])}</ul></div>
 <div><h3>Everyday life</h3><ul>{li([(k+'.html',v[0]) for k,v in G.items()])}</ul></div>
 <div><h3>More</h3><ul>{li([('places.html','Places to live'),('local-help.html','Local help'),('countries.html','Your country'),('articles/index.html','Articles'),('partners.html','For local authorities and professionals'),('mcp.html','Use it in your AI assistant')])}<li><a href="{r}de/index.html" lang="de">Deutsch</a></li><li><a href="{r}es/index.html" lang="es">Español</a></li><li><a href="{r}fr/index.html" lang="fr">Français</a></li><li><a href="{r}it/index.html" lang="it">Italiano</a></li></ul></div>
-</div><div class="legal"><p>USLaunchHub is not a government site and not a law firm. It gives general information, not legal, tax or medical advice. Rules change often, so check the official source and speak to a qualified person before you decide.</p><p>© {TODAY[:4]} Published by Gershon Consulting LLC, New York. <a href="https://www.gershonconsulting.com/privacy-policy/">Privacy policy</a></p></div></div></footer>
+</div><div class="legal"><p>USLaunchHub is not a government site and not a law firm. It gives general information, not legal, tax or medical advice. Rules change often, so check the official source and speak to a qualified person before you decide.</p><p>© {TODAY[:4]} Published by Gershon Consulting LLC, New York. Photos of America by Carol M. Highsmith, Library of Congress. <a href="https://www.gershonconsulting.com/privacy-policy/">Privacy policy</a></p></div></div></footer>
 <script src="{r}assets/site.js" defer></script>
 </body>
 </html>
 '''
 def write(p,s): os.makedirs(os.path.dirname(p) or '.',exist_ok=True); open(p,'w').write(s)
 def crumb(p,n): return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"USLaunchHub","item":B+"/"},{"@type":"ListItem","position":2,"name":n,"item":url(p)}]}
-def page(p,title,desc,h1,lead,body,r='',ld=None,lang='en',alts='',pre='',**k):
-    write(p,head(p,title,desc,r,lang,(ld or [])+[crumb(p,h1)],alts,**k)+top(r)+f'<main id="main"><div class="page"><div class="wrap"><h1>{h1}</h1><p class="lead">{lead}</p></div></div><div class="body"><div class="wrap">{body}</div></div></main>\n'+pre+foot(r))
+def page(p,title,desc,h1,lead,body,r='',ld=None,lang='en',alts='',pre='',photo=None,**k):
+    if photo: k['cls']='photo'
+    ph=f'<img src="{r}assets/photos/{photo}.jpg" alt="{PH[photo]}" fetchpriority="high"><p class="credit">{CREDIT}</p>' if photo else ''
+    write(p,head(p,title,desc,r,lang,(ld or [])+[crumb(p,h1)],alts,**k)+top(r)+f'<main id="main"><div class="page">{ph}<div class="wrap"><h1>{h1}</h1><p class="lead">{lead}</p></div></div><div class="body"><div class="wrap">{body}</div></div></main>\n'+pre+foot(r))
 def lst(items,r=''): return '<ul class="list">'+''.join(f'<li><a href="{r}{h}"><strong>{n}</strong>{d}</a></li>' for h,n,d in items)+'</ul>'
 def side(r='',more=None): return f'<aside class="side"><h2>Not sure which way fits?</h2><p>Seven questions, no email address.</p><a class="btn" href="{r}assessment-tool.html">Find your options</a>{lst(more,r) if more else ""}</aside>'
 art=lambda p,t,d,date:{"@type":"Article","headline":t,"description":d,"datePublished":date,"dateModified":TODAY,"inLanguage":"en","mainEntityOfPage":url(p),"image":B+"/assets/share.png","author":{"@id":B+"/#org"},"publisher":{"@id":B+"/#org"}}
@@ -118,7 +122,7 @@ for (i,n,st,cb,good,watch,work) in P:
 {"<h2>Your community</h2><p>This is one of the five main areas for people from "+", ".join(f"""<a href="../coming-from-{c["id"]}.html">{c["the"]}</a>""" for c in near)+".</p>" if near else ""}
 <h2>Local help</h2>{"".join(f"""<h3><a href="{u}">{b}</a></h3><p>{d}</p>""" for a,b,u,d in loc) if loc else "<p>We have not confirmed a government office for newcomers here. Start with the public library, dial 211 for local services, and see <a href='../local-help.html'>national sources of help</a>.</p>"}
 <p class="note">{SRCN}</p></div>{side("../",[("places.html","Compare 30 places",""),("housing.html","Find a home",""),("schools.html","Schools for your children",""),("jobs.html","Find work","")])}</div>'''
-    page(place(i),f'Moving to {n} as an immigrant: rent, jobs, community | USLaunchHub',f'Rent, prices, jobs, immigrant communities and local help in {n}, {st}, with official 2025 figures.',f'Living in {n}',(st if st!=n else 'New York State')+' and its metropolitan area.',body,'../')
+    page(place(i),f'Moving to {n} as an immigrant: rent, jobs, community | USLaunchHub',f'Rent, prices, jobs, immigrant communities and local help in {n}, {st}, with official 2025 figures.',f'Living in {n}',(st if st!=n else 'New York State')+' and its metropolitan area.',body,'../',photo=i if i in WIDE else None)
 
 # local help
 of=lambda L:'<div class="offices">'+''.join(f'<div><h3><a href="{u}">{b}</a></h3><p><strong>{a}.</strong> {d}</p></div>' for a,b,u,d,_ in L)+'</div>'
@@ -157,16 +161,17 @@ page('mcp.html','Ask your AI about moving to the US: USLaunchHub MCP server','Co
 
 # home
 tl=lambda k,up,f:'<ol>'+''.join(f'<li><a href="{place(i)}">{nm(i)}</a><b>{f(M[i][k])}</b></li>' for i in rk(k,up)[:5])+'</ol>'
-home=f'''<main id="main"><div class="hero"><div class="copy"><h1>Thinking of moving to America?</h1><p class="lead">See which visas could work for you, where you would live well, and who helps you when you arrive. Free, and in plain English.</p><div class="acts"><a class="btn" href="assessment-tool.html">Find your options</a><a class="btn two" href="places.html">Compare places to live</a></div></div><p class="ask">Which door would be yours? Choose one to see the city.</p><div class="road">{street(place)}</div></div>
-<section class="s"><div class="wrap"><h2>What describes you best?</h2><div class="who">{"".join(f"""<a href="visa-{v["id"]}.html"><strong>{v["name"]}</strong>{v["short"]}</a>""" for v in V)}</div></div></section>
+shot=lambda f,i,line:f'<a href="{place(i)}"><img src="assets/photos/{f}.jpg" alt="{PH[f]}" loading="lazy"><strong><span>{nm(i)}</span><span>{money(M[i]["rent"])}</span></strong>{line}</a>'
+home=f'''<main id="main"><div class="hero"><img src="assets/photos/san-francisco.jpg" alt="{PH["san-francisco"]}" fetchpriority="high"><div class="copy"><h1>Find your place in America</h1><p class="lead">The visas open to you, the cities where you would live well, and the people who help you when you arrive. Free, and in plain English.</p><div class="acts"><a class="btn" href="assessment-tool.html">Find your options</a><a class="btn two" href="places.html">Compare 30 places</a></div></div><p class="credit">{CREDIT}</p></div>
+<section class="s"><div class="wrap split"><div><h2>How people move to the US</h2><p style="margin-top:18px">There are nine ways in. Start with the one that sounds like you.</p><p><a href="assessment-tool.html">Not sure? Answer seven questions</a></p></div><ul class="ways">{"".join(f"""<li><a href="visa-{v["id"]}.html"><strong>{v["name"]}</strong><span>{v["gives"]}</span></a></li>""" for v in V)}</ul></div></section>
 <div class="now"><div class="wrap"><p><strong>Rules changed in 2026.</strong> Most green card interviews abroad are on hold, the lottery may open in January 2027, and investors need more money from 1 January.</p><a class="btn two" href="rules-now.html">What changed lately</a></div></div>
-<section class="s"><div class="wrap"><h2>The best places depend on you</h2><p style="margin-top:12px">Four different questions, four different answers, from official 2025 figures.</p><div class="tops"><div><h3>Lowest rent</h3>{tl("rent",True,money)}</div><div><h3>Lowest unemployment</h3>{tl("jobless",True,lambda x:f"{x}%")}</div><div><h3>Highest incomes</h3>{tl("income",False,money)}</div><div><h3>Most people born abroad</h3>{tl("fb",False,lambda x:f"{x:.0f}%")}</div></div><p style="margin-top:28px"><a class="btn" href="places.html">Compare 30 places</a></p></div></section>
-<section class="s ink"><div class="wrap split"><div><h2>You will not be alone</h2><p style="margin-top:14px">Several states and cities run offices for new residents. They connect you to free legal help, English classes, schools and jobs, and some answer the phone in many languages.</p><p>In New York, for example, the state hotline is 1-800-566-7636.</p><p><a class="btn two" href="local-help.html">See all offices</a></p></div>{lst([(f"local-help.html",a,b) for a,b,u,d,_ in STATES[:5]])}</div></section>
+<section class="s"><div class="wrap"><h2>Four ways of life, four different rents</h2><p style="margin-top:12px">Typical monthly rent, from official 2025 figures.</p><div class="shots">{shot("portland-maine","portland-maine",f"Lowest unemployment of our 30 places: {M["portland-maine"]["jobless"]}%")}{shot("philadelphia","philadelphia","A big city, with a city office for newcomers")}{shot("washington","washington",f"Typical household income: {money(M["washington"]["income"])}")}{shot("san-francisco-street","san-francisco","One person in three was born abroad")}</div><h2 style="margin-top:76px">The best places depend on you</h2><p style="margin-top:12px">Four different questions, four different answers.</p><div class="tops"><div><h3>Lowest rent</h3>{tl("rent",True,money)}</div><div><h3>Lowest unemployment</h3>{tl("jobless",True,lambda x:f"{x}%")}</div><div><h3>Highest incomes</h3>{tl("income",False,money)}</div><div><h3>Most people born abroad</h3>{tl("fb",False,lambda x:f"{x:.0f}%")}</div></div><p style="margin-top:28px"><a class="btn" href="places.html">Compare 30 places</a></p></div></section>
+<section class="s ink"><div class="wrap call"><div><h2>Someone will pick up the phone</h2><p style="margin-top:16px">Several states and cities help new residents for free: legal help, English classes, schools and jobs. This is the New York State line.</p><p><a href="local-help.html">See all 20 offices</a></p></div><a href="tel:+18005667636">1-800-566-7636</a></div></section>
 <section class="s"><div class="wrap"><h2>Where are you from?</h2><p style="margin-top:12px">Your visa options, where your community lives, and what to settle before you go.</p>{FL}</div></section>
 <section class="s pale"><div class="wrap"><h2>Everyday life, explained</h2><div class="who">{"".join(f"""<a href="{k}.html"><strong>{v[0]}</strong>{v[1]}</a>""" for k,v in list(G.items())[:9])}</div><p style="margin-top:20px"><a href="life.html">All everyday guides</a></p></div></section>
 <section class="s"><div class="wrap split"><div><h2>Read before you pay anyone</h2><p style="margin-top:14px">False advisers cost people their savings and sometimes their future here. Learn the signs first.</p></div><ul class="list">{cards("en","articles/")}</ul></div></section></main>
 '''
-write('index.html',head('index.html','Moving to the US: visas, places to live and local help | USLaunchHub','Which visas could work for you, the best places to live, and who helps new immigrants in the US. A free guide in plain English.','',ld=[{"@type":"WebSite","@id":B+"/#site","url":B+"/","name":"USLaunchHub","publisher":{"@id":B+"/#org"}}])+top('')+home+foot(''))
+write('index.html',head('index.html','Moving to the US: visas, places to live and local help | USLaunchHub','Which visas could work for you, the best places to live, and who helps new immigrants in the US. A free guide in plain English.','',ld=[{"@type":"WebSite","@id":B+"/#site","url":B+"/","name":"USLaunchHub","publisher":{"@id":B+"/#org"}}],cls='home')+top('')+home+foot(''))
 
 # moved pages, 404, template
 def stub(p,to,l): write(p,f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>This page has moved | USLaunchHub</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{B}/{to}"></head><body><p>This page has moved to <a href="{to}">{l}</a>.</p></body></html>\n')
