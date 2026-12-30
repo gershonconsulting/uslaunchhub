@@ -1,7 +1,18 @@
 // uslaunchhub-mcp 2.0: public, read-only MCP server for uslaunchhub.com (streamable HTTP, stateless JSON-RPC).
 // A guide for people who want to move to the US. No database, no secret, nothing stored. Source: gershonconsulting/uslaunchhub, mcp/.
-import data from "./data.json" with { type: "json" };
+import { packed } from "./data.js";
 import { usRoutes } from "./routes.js";
+
+type Place = { id: string; name: string; state: string; good: string; watch: string; work: string; pop: number; fb: number; rent: number; income: number; jobless: number; prices: number; top: string[] };
+type Data = {
+  checked: string; rules: string; us: { fb: number; rent: number; income: number; jobless: number }; places: Place[];
+  routes: { id: string; name: string; short: string; gives: string; time: string; job: string; text: string }[];
+  offices: { where: string; name: string; url: string; what: string; places: string[] }[];
+  countries: { id: string; name: string; adj: string; treaty: string | null; ssa: string | null; visit: number; visa: string; surprise: string; leave: string; born: number; areas: [string, number][] }[];
+  guides: { title: string; summary: string; url: string; text: string }[];
+};
+const bytes = Uint8Array.from(atob(packed), (c) => c.charCodeAt(0));
+const data: Data = JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
 
 const VERSION = "2.0.0", SITE = "https://uslaunchhub.com";
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
@@ -12,8 +23,8 @@ const usd = (n: number) => "$" + n.toLocaleString("en-US");
 const ALIAS: Record<string, string> = { gb: "uk", "great britain": "uk", britain: "uk", england: "uk", scotland: "uk", wales: "uk", deutschland: "germany", holland: "netherlands", italia: "italy", espana: "spain", suisse: "switzerland", schweiz: "switzerland", korea: "south-korea", "republic of korea": "south-korea" };
 const country = (q: unknown) => { const k = fold(q).replace(/^the /, ""); return data.countries.find((c) => [c.id, fold(c.name), fold(c.adj)].includes(k) || c.id === ALIAS[k]); };
 const place = (q: unknown) => { const k = fold(q); return k ? data.places.find((p) => p.id === k || fold(p.name) === k) ?? data.places.find((p) => fold(p.name).includes(k) || k.includes(fold(p.name).split(",")[0])) : undefined; };
-const line = (p: typeof data.places[number]) => `${p.name}, ${p.state}: rent ${usd(p.rent)}/month, prices ${p.prices} (US = 100), household income ${usd(p.income)}, unemployed ${p.jobless}%, born abroad ${p.fb}% | ${SITE}/places/${p.id}.html`;
-const office = (o: typeof data.offices[number]) => `- ${o.where}: ${o.name}. ${o.what} ${o.url}`;
+const line = (p: Place) => `${p.name}, ${p.state}: rent ${usd(p.rent)}/month, prices ${p.prices} (US = 100), household income ${usd(p.income)}, unemployed ${p.jobless}%, born abroad ${p.fb}% | ${SITE}/places/${p.id}.html`;
+const office = (o: Data["offices"][number]) => `- ${o.where}: ${o.name}. ${o.what} ${o.url}`;
 const DATA = "Figures: US Census Bureau and Bureau of Economic Analysis, 2025, whole metropolitan areas.";
 
 const en = (d: string, v: string[]) => ({ type: "string", description: d, enum: v });
