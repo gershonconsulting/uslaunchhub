@@ -1,0 +1,492 @@
+{
+"uk": {
+"us": 701936,
+"top": [
+[
+"New York, NY-NJ",
+66817,
+"new-york"
+],
+[
+"Los Angeles, CA",
+45537,
+"los-angeles"
+],
+[
+"San Francisco, CA",
+23915,
+"san-francisco"
+],
+[
+"Houston, TX",
+21105,
+"houston"
+],
+[
+"Washington, DC",
+19706,
+"washington"
+],
+[
+"Boston, MA-NH",
+18592,
+"boston"
+]
+]
+},
+"germany": {
+"us": 530425,
+"top": [
+[
+"New York, NY-NJ",
+37065,
+"new-york"
+],
+[
+"Los Angeles, CA",
+21250,
+"los-angeles"
+],
+[
+"Chicago, IL-IN",
+15780,
+"chicago"
+],
+[
+"Washington, DC",
+13649,
+"washington"
+],
+[
+"San Francisco, CA",
+12320,
+"san-francisco"
+],
+[
+"Miami, FL",
+11339,
+"miami"
+]
+]
+},
+"netherlands": {
+"us": 80388,
+"top": [
+[
+"New York, NY-NJ",
+5623,
+"new-york"
+],
+[
+"Los Angeles, CA",
+5356,
+"los-angeles"
+],
+[
+"Houston, TX",
+2760,
+"houston"
+],
+[
+"San Francisco, CA",
+2739,
+"san-francisco"
+],
+[
+"Washington, DC",
+2392,
+"washington"
+],
+[
+"Seattle, WA",
+2032,
+"seattle"
+]
+]
+},
+"canada": {
+"us": 831172,
+"top": [
+[
+"New York, NY-NJ",
+50523,
+"new-york"
+],
+[
+"Los Angeles, CA",
+41500,
+"los-angeles"
+],
+[
+"Miami, FL",
+34750,
+"miami"
+],
+[
+"Phoenix, AZ",
+31592,
+"phoenix"
+],
+[
+"Seattle, WA",
+26913,
+"seattle"
+],
+[
+"San Francisco, CA",
+21780,
+"san-francisco"
+]
+]
+},
+"italy": {
+"us": 299470,
+"top": [
+[
+"New York, NY-NJ",
+88153,
+"new-york"
+],
+[
+"Miami, FL",
+13696,
+"miami"
+],
+[
+"Boston, MA-NH",
+13662,
+"boston"
+],
+[
+"Chicago, IL-IN",
+13336,
+"chicago"
+],
+[
+"Los Angeles, CA",
+10977,
+"los-angeles"
+],
+[
+"Philadelphia, PA-NJ-DE-MD",
+10199,
+"philadelphia"
+]
+]
+},
+"spain": {
+"us": 126385,
+"top": [
+[
+"New York, NY-NJ",
+22154,
+"new-york"
+],
+[
+"Miami, FL",
+14070,
+"miami"
+],
+[
+"Washington, DC",
+5882,
+"washington"
+],
+[
+"Los Angeles, CA",
+5251,
+"los-angeles"
+],
+[
+"Boston, MA-NH",
+4169,
+"boston"
+],
+[
+"Houston, TX",
+4036,
+"houston"
+]
+]
+},
+"switzerland": {
+"us": 38708,
+"top": [
+[
+"New York, NY-NJ",
+5409,
+"new-york"
+],
+[
+"Los Angeles, CA",
+2418,
+"los-angeles"
+],
+[
+"Miami, FL",
+1870,
+"miami"
+],
+[
+"Boston, MA-NH",
+1756,
+"boston"
+],
+[
+"San Francisco, CA",
+1400,
+"san-francisco"
+],
+[
+"Washington, DC",
+1198,
+"washington"
+]
+]
+},
+"south-korea": {
+"us": 1042427,
+"top": [
+[
+"Los Angeles, CA",
+204326,
+"los-angeles"
+],
+[
+"New York, NY-NJ",
+136510,
+"new-york"
+],
+[
+"Washington, DC",
+61092,
+"washington"
+],
+[
+"Seattle, WA",
+42244,
+"seattle"
+],
+[
+"Atlanta, GA",
+37128,
+"atlanta"
+],
+[
+"Chicago, IL-IN",
+34994,
+"chicago"
+]
+]
+},
+"israel": {
+"us": 141839,
+"top": [
+[
+"New York, NY-NJ",
+36513,
+"new-york"
+],
+[
+"Los Angeles, CA",
+17659,
+"los-angeles"
+],
+[
+"Miami, FL",
+10614,
+"miami"
+],
+[
+"San Jose, CA",
+5653,
+"san-jose"
+],
+[
+"Boston, MA-NH",
+5463,
+"boston"
+],
+[
+"San Francisco, CA",
+4436,
+"san-francisco"
+]
+]
+},
+"slovakia": {
+"us": 64505,
+"top": [
+[
+"New York, NY-NJ",
+10728,
+"new-york"
+],
+[
+"Chicago, IL-IN",
+4346,
+"chicago"
+],
+[
+"Los Angeles, CA",
+4157,
+"los-angeles"
+],
+[
+"Miami, FL",
+2477,
+"miami"
+],
+[
+"Boston, MA-NH",
+1615,
+"boston"
+],
+[
+"Tampa, FL",
+1488,
+"tampa"
+]
+]
+},
+"france": {
+"us": 187713,
+"top": [
+[
+"New York, NY-NJ",
+29374,
+"new-york"
+],
+[
+"Los Angeles, CA",
+13538,
+"los-angeles"
+],
+[
+"Miami, FL",
+11398,
+"miami"
+],
+[
+"San Francisco, CA",
+10806,
+"san-francisco"
+],
+[
+"Washington, DC",
+8185,
+"washington"
+],
+[
+"Chicago, IL-IN",
+5906,
+"chicago"
+]
+]
+},
+"poland": {
+"us": 394043,
+"top": [
+[
+"Chicago, IL-IN",
+118037,
+"chicago"
+],
+[
+"New York, NY-NJ",
+93269,
+"new-york"
+],
+[
+"Hartford, CT",
+12352,
+null
+],
+[
+"Detroit, MI",
+8574,
+"detroit"
+],
+[
+"Los Angeles, CA",
+7654,
+"los-angeles"
+],
+[
+"Philadelphia, PA-NJ-DE-MD",
+7514,
+"philadelphia"
+]
+]
+},
+"ukraine": {
+"us": 443259,
+"top": [
+[
+"New York, NY-NJ",
+95463,
+"new-york"
+],
+[
+"Chicago, IL-IN",
+36702,
+"chicago"
+],
+[
+"Seattle, WA",
+29530,
+"seattle"
+],
+[
+"Sacramento, CA",
+22639,
+null
+],
+[
+"Los Angeles, CA",
+19879,
+"los-angeles"
+],
+[
+"Philadelphia, PA-NJ-DE-MD",
+17620,
+"philadelphia"
+]
+]
+},
+"russia": {
+"us": 419434,
+"top": [
+[
+"New York, NY-NJ",
+80202,
+"new-york"
+],
+[
+"Los Angeles, CA",
+30264,
+"los-angeles"
+],
+[
+"Miami, FL",
+16896,
+"miami"
+],
+[
+"Chicago, IL-IN",
+16144,
+"chicago"
+],
+[
+"Seattle, WA",
+15513,
+"seattle"
+],
+[
+"Boston, MA-NH",
+14972,
+"boston"
+]
+]
+}
+}

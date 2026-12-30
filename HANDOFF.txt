@@ -1,4 +1,4 @@
-UPDATE 2026-12-29: the site was rebuilt. STATUS.md is current and replaces sections 1 to 7 below.
+UPDATE 2026-12-30: the site was rebuilt for people moving to the US. STATUS.md is current and replaces sections 1 to 7 below.
 
 ================================================================
 HANDOFF.txt  -  uslaunchhub
