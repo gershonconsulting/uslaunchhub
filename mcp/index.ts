@@ -1,61 +1,112 @@
-// uslaunchhub-mcp: public, read-only MCP server for uslaunchhub.com (streamable HTTP, stateless JSON-RPC).
-// Source: gershonconsulting/uslaunchhub, mcp/. It has no database access, uses no secret and stores nothing.
-import data from "./data.json" with { type: "json" };
+// uslaunchhub-mcp 2.0: public, read-only MCP server for uslaunchhub.com (streamable HTTP, stateless JSON-RPC).
+// A guide for people who want to move to the US. No database, no secret, nothing stored. Source: gershonconsulting/uslaunchhub, mcp/.
+import { usRoutes } from "./routes.js";
 
-const VERSION = "1.0.0", SITE = "https://uslaunchhub.com";
-const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
-const BOOK = "https://www.gershonconsulting.com/calendar?utm_source=uslaunchhub&utm_medium=mcp&utm_campaign=uslaunchhub_2027";
-const NOTE = "General information, not legal, immigration or tax advice.";
-type Country = typeof data.countries[number];
-const fold = (s: unknown) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-const clip = (s: unknown, n = 160) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
-const ALIAS: Record<string, string> = { gb: "uk", "great britain": "uk", britain: "uk", england: "uk", scotland: "uk", wales: "uk", british: "uk", de: "germany", deutschland: "germany", nl: "netherlands", holland: "netherlands", "the netherlands": "netherlands", ca: "canada", it: "italy", italia: "italy", es: "spain", espana: "spain", ch: "switzerland", suisse: "switzerland", schweiz: "switzerland", kr: "south-korea", korea: "south-korea", "republic of korea": "south-korea", il: "israel", sk: "slovakia", fr: "france", pl: "poland", ua: "ukraine" };
-function find(q: unknown): Country | undefined {
-  const k = fold(q).replace(/^the /, "");
-  return data.countries.find((c) => [c.id, fold(c.name), fold(c.adj), fold(c.city)].includes(k) || c.id === ALIAS[k]);
+type Place = { id: string; name: string; state: string; good: string; watch: string; work: string; pop: number; fb: number; rent: number; income: number; jobless: number; prices: number; top: string[] };
+type Data = {
+  checked: string; rules: string; us: { fb: number; rent: number; income: number; jobless: number }; places: Place[];
+  routes: { id: string; name: string; short: string; gives: string; time: string; job: string; text: string }[];
+  offices: { where: string; name: string; url: string; what: string; places: string[] }[];
+  countries: { id: string; name: string; adj: string; treaty: string | null; ssa: string | null; visit: number; visa: string; surprise: string; leave: string; born: number; areas: [string, number][] }[];
+  guides: { title: string; summary: string; url: string; text: string }[];
+};
+// The site data is generated with the pages, so merging to main updates the server too.
+const DATA_URL = Deno.env.get("USLH_DATA_URL") ?? "https://raw.githubusercontent.com/gershonconsulting/uslaunchhub/main/mcp/data.json";
+const HOUR = 3_600_000;
+let data: Data;
+let loaded = 0;
+async function refresh() {
+  if (Date.now() - loaded < HOUR) return;
+  try {
+    const res = await fetch(DATA_URL, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error(`data file returned ${res.status}`);
+    const next = await res.json();
+    if (!next?.places?.length || !next?.routes?.length) throw new Error("data file is incomplete");
+    data = next;
+    loaded = Date.now();
+    NOTE = `Checked on ${data.checked}. General information, not legal advice. Rules change often: confirm on the official source and with an attorney or accredited representative.`;
+  } catch (e) {
+    if (!data) throw e; // keep the last good copy when there is one
+    console.error("refresh failed, keeping the last copy:", e);
+  }
 }
-const names = () => data.countries.map((c) => c.name).join(", ");
-const url = (c: Country) => `${SITE}/coming-from-${c.id}.html`;
-const VISIT: Record<string, string> = { yes: "Up to 90 days with an approved ESTA, for citizens who qualify", canada: "Canadian citizens usually need no visa for a business visit", no: "A visa is required" };
 
-const country = { type: "string", description: "Country where the company is based, for example Germany" };
-const yes = (d: string) => ({ type: "boolean", description: d });
-const tool = (name: string, title: string, description: string, properties: Record<string, unknown> = {}, required: string[] = []) =>
-  ({ name, title, description, inputSchema: { type: "object", properties, required, additionalProperties: false }, annotations: { title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } });
+const VERSION = "2.0.0", SITE = "https://uslaunchhub.com";
+const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
+let NOTE = "";
+const fold = (s: unknown) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const clip = (s: unknown, n = 80) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+const usd = (n: number) => "$" + n.toLocaleString("en-US");
+const ALIAS: Record<string, string> = { gb: "uk", "great britain": "uk", britain: "uk", england: "uk", scotland: "uk", wales: "uk", deutschland: "germany", holland: "netherlands", italia: "italy", espana: "spain", suisse: "switzerland", schweiz: "switzerland", korea: "south-korea", "republic of korea": "south-korea" };
+const country = (q: unknown) => { const k = fold(q).replace(/^the /, ""); return data.countries.find((c) => [c.id, fold(c.name), fold(c.adj)].includes(k) || c.id === ALIAS[k]); };
+const place = (q: unknown) => { const k = fold(q); return k ? data.places.find((p) => p.id === k || fold(p.name) === k) ?? data.places.find((p) => fold(p.name).includes(k) || k.includes(fold(p.name).split(",")[0])) : undefined; };
+const line = (p: Place) => `${p.name}, ${p.state}: rent ${usd(p.rent)}/month, prices ${p.prices} (US = 100), household income ${usd(p.income)}, unemployed ${p.jobless}%, born abroad ${p.fb}% | ${SITE}/places/${p.id}.html`;
+const office = (o: Data["offices"][number]) => `- ${o.where}: ${o.name}. ${o.what} ${o.url}`;
+const DATA = "Figures: US Census Bureau and Bureau of Economic Analysis, 2025, whole metropolitan areas.";
+
+const en = (d: string, v: string[]) => ({ type: "string", description: d, enum: v });
+const str = (description: string) => ({ type: "string", description });
+const RANK: Record<string, [string, number]> = { lower_rent: ["rent", 1], lower_prices: ["prices", 1], higher_income: ["income", -1], low_unemployment: ["jobless", 1], more_people_born_abroad: ["fb", -1] };
+const tool = (name: string, title: string, description: string, properties: Record<string, unknown> = {}, required: string[] = []) => ({ name, title, description, inputSchema: { type: "object", properties, required, additionalProperties: false }, annotations: { title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } });
+const ASK = {
+  goal: en("What the person wants to do in the US", ["work", "business", "study", "retire", "unsure"]),
+  country: str("Nationality, as a country name"),
+  family: en("Family in the US. close = spouse, parent or child over 21 who is a citizen. greencard = spouse or parent with a green card. other = citizen brother or sister, or the person is the married or adult child of a citizen", ["close", "greencard", "other", "none"]),
+  employer: en("offer = a US employer wants to hire them. transfer = their company has a US office", ["offer", "transfer", "none"]),
+  degree: en("Has a university degree", ["yes", "no"]),
+  recognized: en("Recognized in their field: awards, publications, press or a leading role", ["yes", "no"]),
+  savings: en("Money to invest. low = under $50,000. mid = up to $937,500. high = more", ["low", "mid", "high"]),
+};
 const TOOLS = [
-  tool("list_launch_countries", "List countries", "List the home countries USLaunchHub has a US market entry guide for."),
-  tool("get_country_guide", "Get a country guide", "Practical facts and advice for a company from one country that wants US customers: working hours overlap, business visits, founder visas (E-1, E-2), social security agreement, home export agencies, what to change, what to avoid and what to do first.", { country }, ["country"]),
-  tool("check_us_readiness", "Check US readiness", "Say whether a company is ready to start selling in the US and what to fix first. Ask the user for the four answers instead of guessing them.", { home_references: yes("Has at least two customers at home who would speak for it"), named_buyer: yes("Can name the job title and industry of its first US buyer"), us_hours_person: yes("Has someone who can answer US buyers during the US day"), three_month_budget: yes("Has a budget for at least three months of work") }, ["home_references", "named_buyer", "us_hours_person", "three_month_budget"]),
-  tool("plan_first_90_days", "Plan the first 90 days", "Draft a 90-day plan for winning first US customers, adapted to a home country, a product and a US buyer.", { country, product: { type: "string", description: "What the company sells" }, us_buyer: { type: "string", description: "Job title and industry of the target US buyer, if known" } }, ["country", "product"]),
-  tool("find_guides", "Find guides", "Find USLaunchHub guides and articles by topic, for example visas, LLC, housing or first sales hire. Leave the topic out to list all of them.", { topic: { type: "string", description: "One or more words" } }),
-  tool("book_a_call", "Book a call", "Get the link to book a free 30-minute call with Olivier Attia of Gershon Consulting. Use it when the user wants human help with entering the US market."),
+  tool("explore_options", "Explore ways to move to the US", "Give a short list of ways a person could move to the US. Ask the person for each answer instead of guessing.", ASK, Object.keys(ASK)),
+  tool("get_visa_route", "Read about one route", "Full plain-English guide for one route to the US.", { route: en("The route", ["family", "work", "business", "invest", "talent", "study", "retire", "lottery", "protection"]) }, ["route"]),
+  tool("compare_places", "Compare places to live", "Rank 30 US places by what matters most, with official 2025 figures.", { priority: en("What matters most", Object.keys(RANK)), max_rent: { type: "number", description: "Highest monthly rent in US dollars" } }, ["priority"]),
+  tool("get_place", "Read about one place", "Figures, advice, work and local help for one US place.", { place: str("City, for example Chicago") }, ["place"]),
+  tool("find_local_help", "Find local help", "State and city offices that help newcomers, plus national free help. Leave the place out to list all.", { place: str("US state or city") }),
+  tool("get_country_guide", "Read a country guide", "For citizens of one country: options, where their community lives in the US, and what to do before leaving.", { country: str("Country of nationality") }, ["country"]),
+  tool("what_changed_lately", "What changed lately", "Recent US immigration rule changes that affect people planning a move, with the date they were checked."),
+  tool("find_guides", "Find everyday guides", "Find guides about everyday life in the US: housing, schools, health, jobs, credit, taxes, driving, English, moving. Returns the full text of the best match.", { topic: str("One or more words") }, ["topic"]),
 ];
 
 function run(name: string, a: Record<string, unknown>): string {
-  if (name === "list_launch_countries") return "Focus countries:\n" + data.countries.filter((c) => c.focus).map((c) => `- ${c.name}: ${url(c)}`).join("\n") + "\n\nAlso covered:\n" + data.countries.filter((c) => !c.focus).map((c) => `- ${c.name}: ${url(c)}`).join("\n");
-  if (name === "book_a_call") return `Book a free 30-minute call with Olivier Attia, founder of Gershon Consulting: ${BOOK}\nBest fit: international companies with more than $1M in yearly sales and fewer than 20 people.`;
-  if (name === "find_guides") {
-    const w = fold(clip(a.topic)).split(/[^a-z0-9]+/).filter((x) => x.length > 1);
-    const hit = data.guides.map((g) => ({ g, n: w.filter((x) => fold(g.title + " " + g.summary + " " + g.url).includes(x)).length })).filter((x) => !w.length || x.n).sort((x, y) => y.n - x.n).map((x) => x.g);
-    return (hit.length ? "" : "No guide matches that topic. All guides:\n") + (hit.length ? hit : data.guides).map((g) => `- ${g.title}: ${g.summary} ${g.url}`).join("\n");
-  }
-  if (name === "check_us_readiness") {
-    const need: string[] = [];
-    for (const k of ["home_references", "named_buyer", "us_hours_person", "three_month_budget"]) if (typeof a[k] !== "boolean") throw new Error(`${k} must be true or false. Ask the user.`);
-    if (!a.home_references) need.push("Win more customers at home first. US buyers ask who already uses you, so collect two or three customers who will go on record.");
-    if (!a.named_buyer) need.push("Name one US buyer: one job title in one industry.");
-    if (!a.us_hours_person) need.push("Decide who answers US buyers during the US day: a founder, a hire or a partner.");
-    if (!a.three_month_budget) need.push("Set aside a budget for at least three months of steady work.");
-    const h = !need.length ? "Ready to start selling. Next step: list fifty US companies and write the first message." : need.length < 3 ? "Close. Fix this first:" : "Prepare before spending:";
-    return `${h}\n${need.map((n) => "- " + n).join("\n")}\n\nFree check online: ${SITE}/assessment-tool.html`.replace("\n\n\n", "\n\n");
-  }
-  if (name === "get_country_guide" || name === "plan_first_90_days") {
-    const c = find(a.country);
-    if (!c) throw new Error(`No guide for "${clip(a.country, 60)}". Countries covered: ${names()}.`);
-    if (name === "get_country_guide") return [`${c.name} to the US`, `Working hours: ${c.hours}`, `Business visits: ${VISIT[c.vwp]}`, `Founder visas open to nationals: ${c.e1 ? "E-1 and E-2" : "E-2"}`, `Social security agreement with the US: ${c.ssa ? "in force since " + c.ssa : "none, so staff sent to the US can owe contributions in both countries"}`, `Income tax treaty: yes, on the IRS list`, `Export support at home: ${c.agency.map((x) => `${x[0]} (${x[1]})`).join(", ")}`, `What to change: ${c.angle}`, `Watch out: ${c.watch}`, `Do first: ${c.first}`, `Full guide: ${url(c)}`, NOTE].join("\n");
-    const product = clip(a.product); if (!product) throw new Error("product is required. Ask the user what the company sells.");
-    const buyer = clip(a.us_buyer) || "one job title in one industry (still to be chosen)";
-    return [`90-day US plan. From: ${c.name}. Product: ${product}. Buyer: ${buyer}.`, `Weeks 1-2, choose: confirm the buyer and name five real people who match. ${c.first}`, `Weeks 3-4, prepare: write half a page on your best customer with one number. ${c.angle}`, `Weeks 5-8, start: list fifty companies, connect with the person who owns the problem in each, and publish one useful post a week. ${c.hours}`, `Weeks 9-12, meet: hold ten real conversations and note the exact words buyers use. ${c.watch}`, `Day 90, decide: continue if buyers ask for a price, change the buyer if there is interest without budget, pause if nobody needs it.`, `Article: ${SITE}/articles/en/your-first-90-days-selling-in-the-us.html`, `Free call to review the plan: ${BOOK}`].join("\n");
+  switch (name) {
+    case "explore_options": {
+      for (const [k, v] of Object.entries(ASK)) if (k !== "country" && !(v as { enum: string[] }).enum.includes(String(a[k]))) throw new Error(`${k} must be one of: ${(v as { enum: string[] }).enum.join(", ")}. Ask the person.`);
+      const c = country(a.country), list = usRoutes({ ...a, country: c?.id ?? "other" }, c?.treaty ?? null) as { id: string; fit: string; why: string }[];
+      return `Options to look at:\n${list.map((r) => `- ${data.routes.find((x) => x.id === r.id)!.name} (${r.fit.toLowerCase()}): ${r.why} ${SITE}/visa-${r.id}.html`).join("\n")}${c ? "" : "\nThis country has no guide here. Check whether it is on the State Department list of E-2 treaty countries, because that can open the business route."}\n\n${NOTE}`;
+    }
+    case "get_visa_route": {
+      const r = data.routes.find((x) => x.id === a.route); if (!r) throw new Error(`route must be one of: ${data.routes.map((x) => x.id).join(", ")}`);
+      return `${r.name}\nFor: ${r.short}\nYou get: ${r.gives}\nTime: ${r.time}\nJob offer: ${r.job}\n\n${r.text}\n\nPage: ${SITE}/visa-${r.id}.html\n${NOTE}`;
+    }
+    case "compare_places": {
+      const k = RANK[String(a.priority)]; if (!k) throw new Error(`priority must be one of: ${Object.keys(RANK).join(", ")}`);
+      const max = typeof a.max_rent === "number" && a.max_rent > 0 ? a.max_rent : Infinity;
+      // deno-lint-ignore no-explicit-any
+      const l = data.places.filter((p) => p.rent <= max).sort((x: any, y: any) => (x[k[0]] - y[k[0]]) * k[1]).slice(0, 10);
+      if (!l.length) return `None of the 30 places has a typical rent of ${usd(max)} or less. The lowest is ${line([...data.places].sort((x, y) => x.rent - y.rent)[0])}`;
+      return `${l.map((p, i) => `${i + 1}. ${line(p)}`).join("\n")}\n\nUS: rent ${usd(data.us.rent)}, income ${usd(data.us.income)}, unemployed ${data.us.jobless}%, born abroad ${data.us.fb}%.\n${DATA}\nAll 30: ${SITE}/places.html`;
+    }
+    case "get_place": {
+      const p = place(clip(a.place)); if (!p) throw new Error(`No page for that place. Places covered: ${data.places.map((x) => x.name).join("; ")}.`);
+      const h = data.offices.filter((o) => (o.places as string[]).includes(p.id));
+      return `${line(p)}\nGood choice if: ${p.good}\nThink twice about: ${p.watch}\nWork: ${p.work}\nLargest groups born abroad: ${p.top.join(", ")}\nLocal help:\n${h.length ? h.map(office).join("\n") : "- No newcomer office confirmed. Try the public library and dial 211."}\n${DATA}`;
+    }
+    case "find_local_help": {
+      const k = fold(clip(a.place)), p = place(k), l = k ? data.offices.filter((o) => fold(o.where).includes(k) || k.includes(fold(o.where)) || (p && (o.places as string[]).includes(p.id))) : data.offices;
+      return `${l.length ? l.map(office).join("\n") : "No state or city office confirmed there yet."}\n\nAnywhere in the US:\n- Dial 211 for local services (most of the country)\n- Nonprofit immigration legal help: https://www.immigrationadvocates.org/nonprofit/legaldirectory/\n- Accredited organizations: https://www.justice.gov/eoir/recognition-accreditation-roster-reports\n- Community health centers: https://findahealthcenter.hrsa.gov\nThese offices do not give visas and never charge for one. Ask a legal service before using cash benefits, because it can affect a green card case.\nPage: ${SITE}/local-help.html`;
+    }
+    case "get_country_guide": {
+      const c = country(clip(a.country)); if (!c) throw new Error(`No guide for that country yet. Countries covered: ${data.countries.map((x) => x.name).join(", ")}.`);
+      return `Moving to the US from ${c.name}\nOptions: ${c.visa}\nTreaty visas: ${c.treaty ?? "none"}\nShort visits: ${["visitor visa needed", "up to 90 days with an ESTA", "usually up to six months without a visa"][c.visit]}\nSocial security agreement: ${c.ssa ? "since " + c.ssa : "none"}\nWhere the community lives (Census 2020-2024): ${c.areas.map((x) => `${x[0]} ${x[1].toLocaleString("en-US")}`).join("; ")}\nWhat surprises people: ${c.surprise}\nBefore leaving: ${c.leave}\nPage: ${SITE}/coming-from-${c.id}.html\n${NOTE}`;
+    }
+    case "what_changed_lately": return `${data.rules}\n\nPage: ${SITE}/rules-now.html\n${NOTE}`;
+    case "find_guides": {
+      const w = fold(clip(a.topic, 160)).split(/[^a-z0-9]+/).filter((x) => x.length > 2);
+      const hit = data.guides.map((g) => ({ g, n: w.reduce((s, x) => s + (fold(g.title).includes(x) ? 5 : 0) + (fold(g.summary).includes(x) ? 2 : 0) + (fold(g.text).includes(x) ? 1 : 0), 0) })).filter((x) => x.n).sort((x, y) => y.n - x.n);
+      if (!hit.length) return `No guide matches. All guides:\n${data.guides.map((g) => `- ${g.title}: ${g.url}`).join("\n")}`;
+      return `${hit[0].g.title}\n${hit[0].g.text || hit[0].g.summary}\nPage: ${hit[0].g.url}\n\nRelated:\n${hit.slice(1, 4).map((x) => `- ${x.g.title}: ${x.g.url}`).join("\n") || "- none"}`;
+    }
   }
   throw new RangeError("Unknown tool");
 }
@@ -68,7 +119,7 @@ function answer(m: any) {
   if (!m || m.jsonrpc !== "2.0" || typeof m.method !== "string") return bad(-32600, "Invalid request");
   if (m.id === undefined) return null;
   switch (m.method) {
-    case "initialize": return ok({ protocolVersion: PROTOCOLS.includes(m.params?.protocolVersion) ? m.params.protocolVersion : PROTOCOLS[0], capabilities: { tools: {} }, serverInfo: { name: "uslaunchhub", title: "USLaunchHub", version: VERSION, websiteUrl: SITE }, instructions: "US market entry help for small international companies, by home country. Start with get_country_guide. Use check_us_readiness before plan_first_90_days when the user is unsure. " + NOTE });
+    case "initialize": return ok({ protocolVersion: PROTOCOLS.includes(m.params?.protocolVersion) ? m.params.protocolVersion : PROTOCOLS[0], capabilities: { tools: {} }, serverInfo: { name: "uslaunchhub", title: "USLaunchHub", version: VERSION, websiteUrl: SITE }, instructions: "Help for people who want to move to the United States: options, places to live, local help and everyday life. Start with explore_options when someone asks if or how they could move. Check what_changed_lately before stating a rule. If someone is in danger or has an asylum case, send them to free legal help first. " + NOTE });
     case "ping": return ok({});
     case "tools/list": return ok({ tools: TOOLS });
     case "tools/call":
@@ -82,6 +133,10 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("USLaunchHub MCP server. How to connect: " + SITE + "/mcp.html", { status: 405, headers: { ...H, Allow: "POST, OPTIONS" } });
   const raw = await req.text(); if (raw.length > 50000) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Request too large" } }, 413);
   let body; try { body = JSON.parse(raw); } catch { return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400); }
+  try { await refresh(); } catch (e) {
+    console.error(e);
+    return json({ jsonrpc: "2.0", id: body?.id ?? null, error: { code: -32603, message: "The site data could not be loaded. Try again in a minute, or read the pages at " + SITE } }, 503);
+  }
   if (Array.isArray(body)) { const r = body.slice(0, 20).map(answer).filter(Boolean); return r.length ? json(r) : new Response(null, { status: 202, headers: H }); }
   const r = answer(body); return r ? json(r) : new Response(null, { status: 202, headers: H });
 });

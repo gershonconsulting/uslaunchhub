@@ -1,42 +1,56 @@
 # USLaunchHub
 
-> USLaunchHub, a service of Gershon Consulting LLC (New York, since 2013), helps international companies with more than $1M in sales and fewer than 20 people win their first US customers through LinkedIn content, networking and meetings with US buyers.
+> A free guide for people who want to move to the United States: visa options, the best places to live with official 2025 data, state and city offices that help newcomers, and everyday life. Not a government site or a law firm.
 
-Free first step: a 30-minute call at https://www.gershonconsulting.com/calendar
 MCP server (no sign-in, read only): https://pkzeeqehwmtnqxdpdesl.supabase.co/functions/v1/uslaunchhub-mcp
 
-## Country guides
-- [United Kingdom](https://uslaunchhub.com/coming-from-uk.html)
-- [Germany](https://uslaunchhub.com/coming-from-germany.html)
-- [Netherlands](https://uslaunchhub.com/coming-from-netherlands.html)
-- [Canada](https://uslaunchhub.com/coming-from-canada.html)
-- [Italy](https://uslaunchhub.com/coming-from-italy.html)
-- [Spain](https://uslaunchhub.com/coming-from-spain.html)
-- [Switzerland](https://uslaunchhub.com/coming-from-switzerland.html)
-- [South Korea](https://uslaunchhub.com/coming-from-south-korea.html)
-- [Israel](https://uslaunchhub.com/coming-from-israel.html)
-- [Slovakia](https://uslaunchhub.com/coming-from-slovakia.html)
-- [France](https://uslaunchhub.com/coming-from-france.html)
-- [Poland](https://uslaunchhub.com/coming-from-poland.html)
-- [Ukraine](https://uslaunchhub.com/coming-from-ukraine.html)
+## Ways to move
+- [What changed lately](https://uslaunchhub.com/rules-now.html): Dated summary of rule changes
+- [Join your family](https://uslaunchhub.com/visa-family.html): You have a spouse, parent, child, brother or sister who is a US citizen, or a spouse or parent with a green card.
+- [Work for a US employer](https://uslaunchhub.com/visa-work.html): You have a job offer, or your company wants to move you to its US office.
+- [Start or buy a business](https://uslaunchhub.com/visa-business.html): You want to run your own company in the US and have savings to invest.
+- [Invest for a green card](https://uslaunchhub.com/visa-invest.html): You can place a large sum in a US project or business.
+- [Talent and achievement](https://uslaunchhub.com/visa-talent.html): You are recognized in science, technology, business, the arts, education or sport.
+- [Study in the US](https://uslaunchhub.com/visa-study.html): You want a degree, a language course or an exchange year.
+- [Retire in the US](https://uslaunchhub.com/visa-retire.html): You have a pension or savings and want to spend your time in the US.
+- [Green card lottery](https://uslaunchhub.com/visa-lottery.html): You were born in a country with low immigration to the US and have a high school education or skilled work experience.
+- [Protection and asylum](https://uslaunchhub.com/visa-protection.html): You cannot live safely in your country.
+
+## Places and help
+- [30 places compared](https://uslaunchhub.com/places.html): Rent, prices, income, jobs, immigrant share
+- [Local help](https://uslaunchhub.com/local-help.html): State and city offices for newcomers
+
+## By country
+- [United Kingdom](https://uslaunchhub.com/coming-from-uk.html): Visas, community, preparation
+- [Germany](https://uslaunchhub.com/coming-from-germany.html): Visas, community, preparation
+- [Netherlands](https://uslaunchhub.com/coming-from-netherlands.html): Visas, community, preparation
+- [Canada](https://uslaunchhub.com/coming-from-canada.html): Visas, community, preparation
+- [Italy](https://uslaunchhub.com/coming-from-italy.html): Visas, community, preparation
+- [Spain](https://uslaunchhub.com/coming-from-spain.html): Visas, community, preparation
+- [Switzerland](https://uslaunchhub.com/coming-from-switzerland.html): Visas, community, preparation
+- [South Korea](https://uslaunchhub.com/coming-from-south-korea.html): Visas, community, preparation
+- [Israel](https://uslaunchhub.com/coming-from-israel.html): Visas, community, preparation
+- [Slovakia](https://uslaunchhub.com/coming-from-slovakia.html): Visas, community, preparation
+- [France](https://uslaunchhub.com/coming-from-france.html): Visas, community, preparation
+- [Poland](https://uslaunchhub.com/coming-from-poland.html): Visas, community, preparation
+- [Ukraine](https://uslaunchhub.com/coming-from-ukraine.html): Visas, community, preparation
+- [Russia](https://uslaunchhub.com/coming-from-russia.html): Visas, community, preparation
+
+## Everyday life
+- [Your first 30 days](https://uslaunchhub.com/first-30-days.html): A checklist from the airport to your first normal week.
+- [Find a home](https://uslaunchhub.com/housing.html): How to rent without a US credit history, what buying really costs, and how to avoid fake listings.
+- [Schools for your children](https://uslaunchhub.com/schools.html): Free public schools, how your address decides, and what to prepare.
+- [Health care and insurance](https://uslaunchhub.com/health.html): The part that surprises everyone. How cover works and how to avoid a large bill.
+- [Find work](https://uslaunchhub.com/jobs.html): Permission to work, American résumés, interviews, and getting your diploma recognized.
+- [Build a credit history](https://uslaunchhub.com/credit.html): Your record does not follow you. How to start again and why it matters.
+- [Taxes for newcomers](https://uslaunchhub.com/taxes.html): When the US treats you as a resident, what you must declare, and the mistakes that cost most.
+- [Driving and your license](https://uslaunchhub.com/driving.html): Using your license from home, taking the US test, and buying a car.
+- [Learn English for free](https://uslaunchhub.com/english.html): Where to find classes, and habits that work better than an app.
+- [Everyday life and culture](https://uslaunchhub.com/culture.html): Tips, small talk, friends, holidays and other things nobody explains.
+- [Move your belongings](https://uslaunchhub.com/moving.html): Shipping, customs, pets, cars and what to leave behind.
+- [Start your own business](https://uslaunchhub.com/business.html): LLC or corporation, tax number, bank account and the yearly filings foreign owners miss.
 
 ## Articles
-- [Your first 90 days of selling in the US](https://uslaunchhub.com/articles/en/your-first-90-days-selling-in-the-us.html): A week-by-week plan for a small international team: one buyer, fifty companies, and a decision at the end.
-- [Which US visa fits a founder who sells?](https://uslaunchhub.com/articles/en/us-visas-for-founders-who-sell.html): Business visits, E-1, E-2, L-1 and TN in plain English, with the question to ask your attorney for each.
-- [Can you sell in the US before you open a US company?](https://uslaunchhub.com/articles/en/sell-in-the-us-before-you-open-a-company.html): When a home-country contract is enough, when it is not, and three signs that it is time to incorporate.
-- [Your first US sales hire or an outsourced partner? A decision guide for lean tech teams](https://uslaunchhub.com/articles/en/first-us-sales-hire-or-outsourced-business-development.html): A practical framework for international tech founders: choose a US sales hire, an outsourced business-development partner or a hybrid approach.
-
-## Guides
-- [Set up a US company](https://uslaunchhub.com/business.html): LLC or corporation, tax number, bank account and the yearly filings a foreign owner must not miss.
-- [Choose your US city by your buyers](https://uslaunchhub.com/cities.html): A practical way to pick a first US city, and what each major market is known for.
-- [How American buyers decide](https://uslaunchhub.com/culture.html): Meetings, email, price and follow-up: what surprises international founders when they start selling in the US.
-- [Rent a home when you arrive](https://uslaunchhub.com/housing.html): What landlords ask for, and how to rent without a US credit history.
-- [Find a school for your children](https://uslaunchhub.com/schools.html): How public school zones work, what documents you need, and when to contact schools.
-- [Understand US health insurance](https://uslaunchhub.com/health.html): How cover works for a newly arrived family or a small company, and the words you will meet.
-- [Build a US credit history](https://uslaunchhub.com/credit.html): Your credit record does not follow you. How to start a new one and what to avoid.
-- [Ship your things to the US](https://uslaunchhub.com/moving.html): Customs, timing and what to leave behind when you move your household.
-
-## Tools
-- [Readiness check](https://uslaunchhub.com/assessment-tool.html)
-- [MCP server](https://uslaunchhub.com/mcp.html)
-- [Partners](https://uslaunchhub.com/partners.html)
+- [Seven signs of an immigration scam](https://uslaunchhub.com/articles/en/immigration-scams.html): How to recognize a false adviser before you pay, and where to find real help.
+- [How to choose where to live in America](https://uslaunchhub.com/articles/en/how-to-choose-where-to-live.html): Four questions that narrow fifty states to three places, with figures from the US Census.
+- [Free help for new immigrants, and how to ask for it](https://uslaunchhub.com/articles/en/free-help-for-new-immigrants.html): What states, cities, libraries, schools and nonprofits do for newcomers.

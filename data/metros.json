@@ -1,0 +1,459 @@
+{
+"new-york": {
+"pop": 20112448.0,
+"fb": 30.6,
+"rent": 1932,
+"income": 102139,
+"jobless": 5.8,
+"prices": 113.8,
+"top": [
+"Dominican Republic",
+"China",
+"India",
+"Ecuador",
+"Mexico"
+]
+},
+"miami": {
+"pop": 6391072.0,
+"fb": 43.1,
+"rent": 2151,
+"income": 83261,
+"jobless": 4.5,
+"prices": 112.3,
+"top": [
+"Cuba",
+"Haiti",
+"Colombia",
+"Venezuela",
+"Jamaica"
+]
+},
+"los-angeles": {
+"pop": 12844441.0,
+"fb": 33.0,
+"rent": 2170,
+"income": 100145,
+"jobless": 5.8,
+"prices": 111.4,
+"top": [
+"Mexico",
+"China",
+"Philippines",
+"El Salvador",
+"Vietnam"
+]
+},
+"san-francisco": {
+"pop": 4630041.0,
+"fb": 32.9,
+"rent": 2480,
+"income": 136020,
+"jobless": 5.6,
+"prices": 116.5,
+"top": [
+"China",
+"Mexico",
+"India",
+"Philippines",
+"El Salvador"
+]
+},
+"san-jose": {
+"pop": 1984473.0,
+"fb": 42.0,
+"rent": 2889,
+"income": 166364,
+"jobless": 5.3,
+"prices": 113.1,
+"top": [
+"China",
+"India",
+"Mexico",
+"Vietnam",
+"Philippines"
+]
+},
+"boston": {
+"pop": 5034221.0,
+"fb": 20.9,
+"rent": 2221,
+"income": 118759,
+"jobless": 4.7,
+"prices": 109.9,
+"top": [
+"China",
+"Dominican Republic",
+"Brazil",
+"India",
+"Haiti"
+]
+},
+"washington": {
+"pop": 6465900.0,
+"fb": 25.2,
+"rent": 2168,
+"income": 131346,
+"jobless": 4.8,
+"prices": 107.7,
+"top": [
+"El Salvador",
+"India",
+"China",
+"Guatemala",
+"Ethiopia"
+]
+},
+"chicago": {
+"pop": 9433437.0,
+"fb": 19.5,
+"rent": 1620,
+"income": 93989,
+"jobless": 5.6,
+"prices": 103.6,
+"top": [
+"Mexico",
+"India",
+"Poland",
+"Philippines",
+"China"
+]
+},
+"seattle": {
+"pop": 4161883.0,
+"fb": 22.7,
+"rent": 2121,
+"income": 120018,
+"jobless": 5.5,
+"prices": 111.9,
+"top": [
+"China",
+"India",
+"Mexico",
+"Philippines",
+"Vietnam"
+]
+},
+"houston": {
+"pop": 7904627.0,
+"fb": 25.4,
+"rent": 1550,
+"income": 86853,
+"jobless": 5.7,
+"prices": 98.9,
+"top": [
+"Mexico",
+"El Salvador",
+"Honduras",
+"Vietnam",
+"India"
+]
+},
+"dallas": {
+"pop": 8477157.0,
+"fb": 20.9,
+"rent": 1744,
+"income": 94702,
+"jobless": 5.2,
+"prices": 102.7,
+"top": [
+"Mexico",
+"India",
+"Vietnam",
+"El Salvador",
+"China"
+]
+},
+"austin": {
+"pop": 2620945.0,
+"fb": 18.0,
+"rent": 1741,
+"income": 102427,
+"jobless": 4.4,
+"prices": 97.3,
+"top": [
+"Mexico",
+"India",
+"China",
+"Honduras",
+"Vietnam"
+]
+},
+"san-antonio": {
+"pop": 2813140.0,
+"fb": 12.8,
+"rent": 1396,
+"income": 81219,
+"jobless": 5.3,
+"prices": 94.0,
+"top": [
+"Mexico",
+"India",
+"Philippines",
+"Honduras",
+"China"
+]
+},
+"atlanta": {
+"pop": 6481548.0,
+"fb": 15.9,
+"rent": 1813,
+"income": 94096,
+"jobless": 4.8,
+"prices": 99.9,
+"top": [
+"Mexico",
+"India",
+"Jamaica",
+"China",
+"Vietnam"
+]
+},
+"raleigh": {
+"pop": 1595720.0,
+"fb": 15.0,
+"rent": 1713,
+"income": 101695,
+"jobless": 4.3,
+"prices": 95.9,
+"top": [
+"India",
+"Mexico",
+"China",
+"Honduras",
+"Vietnam"
+]
+},
+"charlotte": {
+"pop": 2938830.0,
+"fb": 13.6,
+"rent": 1641,
+"income": 89067,
+"jobless": 4.3,
+"prices": 95.2,
+"top": [
+"Mexico",
+"India",
+"Honduras",
+"El Salvador",
+"Colombia"
+]
+},
+"philadelphia": {
+"pop": 6329118.0,
+"fb": 12.2,
+"rent": 1638,
+"income": 95683,
+"jobless": 5.0,
+"prices": 102.1,
+"top": [
+"India",
+"China",
+"Mexico",
+"Dominican Republic",
+"Vietnam"
+]
+},
+"denver": {
+"pop": 3092665.0,
+"fb": 13.3,
+"rent": 1944,
+"income": 107733,
+"jobless": 4.3,
+"prices": 105.2,
+"top": [
+"Mexico",
+"India",
+"China",
+"Vietnam",
+"Ethiopia"
+]
+},
+"orlando": {
+"pop": 2957672.0,
+"fb": 22.8,
+"rent": 1894,
+"income": 85175,
+"jobless": 4.0,
+"prices": 99.2,
+"top": [
+"Venezuela",
+"Colombia",
+"Haiti",
+"Brazil",
+"Cuba"
+]
+},
+"tampa": {
+"pop": 3418895.0,
+"fb": 16.9,
+"rent": 1875,
+"income": 82651,
+"jobless": 4.4,
+"prices": 103.4,
+"top": [
+"Cuba",
+"Mexico",
+"India",
+"Colombia",
+"Venezuela"
+]
+},
+"phoenix": {
+"pop": 5228938.0,
+"fb": 14.5,
+"rent": 1836,
+"income": 91093,
+"jobless": 5.0,
+"prices": 103.5,
+"top": [
+"Mexico",
+"India",
+"Canada",
+"Philippines",
+"China"
+]
+},
+"minneapolis": {
+"pop": 3790295.0,
+"fb": 11.2,
+"rent": 1504,
+"income": 102351,
+"jobless": 4.0,
+"prices": 105.3,
+"top": [
+"Mexico",
+"Somalia",
+"India",
+"Ethiopia",
+"Laos"
+]
+},
+"columbus": {
+"pop": 2242028.0,
+"fb": 11.6,
+"rent": 1468,
+"income": 84015,
+"jobless": 4.2,
+"prices": 94.8,
+"top": [
+"India",
+"Mexico",
+"China",
+"Somalia",
+"Bhutan"
+]
+},
+"pittsburgh": {
+"pop": 2421992.0,
+"fb": 4.9,
+"rent": 1150,
+"income": 78172,
+"jobless": 4.0,
+"prices": 95.2,
+"top": [
+"India",
+"China",
+"Mexico",
+"Italy",
+"Canada"
+]
+},
+"detroit": {
+"pop": 4390913.0,
+"fb": 11.8,
+"rent": 1316,
+"income": 79203,
+"jobless": 5.6,
+"prices": 98.6,
+"top": [
+"India",
+"Iraq",
+"Mexico",
+"Lebanon",
+"Yemen"
+]
+},
+"las-vegas": {
+"pop": 2407226.0,
+"fb": 22.5,
+"rent": 1711,
+"income": 82187,
+"jobless": 5.9,
+"prices": 101.7,
+"top": [
+"Mexico",
+"Philippines",
+"China",
+"Cuba",
+"El Salvador"
+]
+},
+"nashville": {
+"pop": 2198378.0,
+"fb": 10.4,
+"rent": 1696,
+"income": 92066,
+"jobless": 3.4,
+"prices": 97.7,
+"top": [
+"Mexico",
+"Honduras",
+"Egypt",
+"India",
+"Guatemala"
+]
+},
+"tulsa": {
+"pop": 1069782.0,
+"fb": 7.5,
+"rent": 1163,
+"income": 72014,
+"jobless": 3.9,
+"prices": 88.7,
+"top": [
+"Mexico",
+"Burma",
+"Guatemala",
+"Vietnam",
+"Honduras"
+]
+},
+"topeka": {
+"pop": 233052.0,
+"fb": 4.7,
+"rent": 981,
+"income": 74484,
+"jobless": 2.9,
+"prices": 90.1,
+"top": [
+"Mexico",
+"India",
+"Philippines",
+"China",
+"Guatemala"
+]
+},
+"portland-maine": {
+"pop": 577635.0,
+"fb": 6.4,
+"rent": 1665,
+"income": 99829,
+"jobless": 2.2,
+"prices": 101.7,
+"top": [
+"Canada",
+"China",
+"Democratic Republic of Congo",
+"Philippines",
+"Germany"
+]
+},
+"us": {
+"fb": 14.7,
+"rent": 1557,
+"income": 84780,
+"jobless": 4.9,
+"prices": 100
+}
+}
