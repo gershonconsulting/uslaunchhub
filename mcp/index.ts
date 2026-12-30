@@ -1,6 +1,5 @@
 // uslaunchhub-mcp 2.0: public, read-only MCP server for uslaunchhub.com (streamable HTTP, stateless JSON-RPC).
 // A guide for people who want to move to the US. No database, no secret, nothing stored. Source: gershonconsulting/uslaunchhub, mcp/.
-import { packed } from "./data.js";
 import { usRoutes } from "./routes.js";
 
 type Place = { id: string; name: string; state: string; good: string; watch: string; work: string; pop: number; fb: number; rent: number; income: number; jobless: number; prices: number; top: string[] };
@@ -11,12 +10,30 @@ type Data = {
   countries: { id: string; name: string; adj: string; treaty: string | null; ssa: string | null; visit: number; visa: string; surprise: string; leave: string; born: number; areas: [string, number][] }[];
   guides: { title: string; summary: string; url: string; text: string }[];
 };
-const bytes = Uint8Array.from(atob(packed), (c) => c.charCodeAt(0));
-const data: Data = JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+// The site data is generated with the pages, so merging to main updates the server too.
+const DATA_URL = Deno.env.get("USLH_DATA_URL") ?? "https://raw.githubusercontent.com/gershonconsulting/uslaunchhub/main/mcp/data.json";
+const HOUR = 3_600_000;
+let data: Data;
+let loaded = 0;
+async function refresh() {
+  if (Date.now() - loaded < HOUR) return;
+  try {
+    const res = await fetch(DATA_URL, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error(`data file returned ${res.status}`);
+    const next = await res.json();
+    if (!next?.places?.length || !next?.routes?.length) throw new Error("data file is incomplete");
+    data = next;
+    loaded = Date.now();
+    NOTE = `Checked on ${data.checked}. General information, not legal advice. Rules change often: confirm on the official source and with an attorney or accredited representative.`;
+  } catch (e) {
+    if (!data) throw e; // keep the last good copy when there is one
+    console.error("refresh failed, keeping the last copy:", e);
+  }
+}
 
 const VERSION = "2.0.0", SITE = "https://uslaunchhub.com";
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
-const NOTE = `Checked on ${data.checked}. General information, not legal advice. Rules change often: confirm on the official source and with an attorney or accredited representative.`;
+let NOTE = "";
 const fold = (s: unknown) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const clip = (s: unknown, n = 80) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
@@ -42,7 +59,7 @@ const ASK = {
 };
 const TOOLS = [
   tool("explore_options", "Explore ways to move to the US", "Give a short list of ways a person could move to the US. Ask the person for each answer instead of guessing.", ASK, Object.keys(ASK)),
-  tool("get_visa_route", "Read about one route", "Full plain-English guide for one route to the US.", { route: en("The route", data.routes.map((r) => r.id)) }, ["route"]),
+  tool("get_visa_route", "Read about one route", "Full plain-English guide for one route to the US.", { route: en("The route", ["family", "work", "business", "invest", "talent", "study", "retire", "lottery", "protection"]) }, ["route"]),
   tool("compare_places", "Compare places to live", "Rank 30 US places by what matters most, with official 2025 figures.", { priority: en("What matters most", Object.keys(RANK)), max_rent: { type: "number", description: "Highest monthly rent in US dollars" } }, ["priority"]),
   tool("get_place", "Read about one place", "Figures, advice, work and local help for one US place.", { place: str("City, for example Chicago") }, ["place"]),
   tool("find_local_help", "Find local help", "State and city offices that help newcomers, plus national free help. Leave the place out to list all.", { place: str("US state or city") }),
@@ -116,6 +133,10 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("USLaunchHub MCP server. How to connect: " + SITE + "/mcp.html", { status: 405, headers: { ...H, Allow: "POST, OPTIONS" } });
   const raw = await req.text(); if (raw.length > 50000) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Request too large" } }, 413);
   let body; try { body = JSON.parse(raw); } catch { return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400); }
+  try { await refresh(); } catch (e) {
+    console.error(e);
+    return json({ jsonrpc: "2.0", id: body?.id ?? null, error: { code: -32603, message: "The site data could not be loaded. Try again in a minute, or read the pages at " + SITE } }, 503);
+  }
   if (Array.isArray(body)) { const r = body.slice(0, 20).map(answer).filter(Boolean); return r.length ? json(r) : new Response(null, { status: 202, headers: H }); }
   const r = answer(body); return r ? json(r) : new Response(null, { status: 202, headers: H });
 });

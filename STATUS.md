@@ -5,7 +5,7 @@ Last updated: 2026-12-30
 **Build:** text in `build/visas.py`, `places.py`, `help.py`, `people.py`, `life.py`; then `python3 build/build.py`. Logo: `build/logo.py`. Images: `build/images.py`. Option rules: `assets/routes.js` (shared with the MCP server).
 **Data:** `data/metros.json` and `data/origins.json` from US Census (ACS 2025, 2020-2024) and BEA (2025) through `build/data.py`. Refresh each December.
 **Deploy:** merge to `main` = GitHub Pages. Public only once the domain points there.
-**MCP:** `mcp/` = Supabase function `uslaunchhub-mcp` (project radar). Test: `python3 mcp/test.py <address>`. Redeploy when `mcp/data.js` changes.
+**MCP:** `mcp/` = Supabase function `uslaunchhub-mcp` (project radar). Test: `python3 mcp/test.py <address>`. It reads `mcp/data.json` from `main` (refreshed hourly), so a merge updates it. Redeploy only when `index.ts` or `routes.js` changes.
 
 ## Done
 - ✅ 2026-12-30 Rebuilt for people: 9 routes, option finder, 30 places with official data, 20 state and city offices, 14 countries, 12 everyday guides, 3 articles, pages in DE/ES/FR/IT
